@@ -1,82 +1,73 @@
 # Urban Boutique POS
 
-Four-module point-of-sale system for a fashion boutique: a public web storefront, administrator dashboard, cashier terminal and desktop apps — all sharing one PostgreSQL database.
+A point of sale system for a small fashion boutique. It has a web store, an admin dashboard, a cashier terminal and two Windows desktop apps. All parts use **one PostgreSQL database**.
 
-## Modules
+I first built it as my university project (Application Development module, 2025/26). Later I cleaned it up for my portfolio.
 
-| Folder | Purpose | Stack |
+| Storefront | Admin dashboard | Cashier terminal |
 |---|---|---|
-| `UrbanBoutiqueWeb/` | Web app — storefront, admin dashboard, cashier terminal, REST API | ASP.NET Core 10 + EF Core |
-| `UrbanBoutiqueAdmin/` | Admin desktop — inventory, staff, reports | WPF (.NET 10) |
-| `UrbanBoutiqueCashier/` | Cashier desktop — POS terminal with atomic checkout | WPF (.NET 10) |
-| `BoutiqueUrbanPOS/` | Public landing page describing the system | ASP.NET Core (static) |
+| ![Storefront](docs/screenshots/storefront.jpg) | ![Admin](docs/screenshots/admin.jpg) | ![Cashier](docs/screenshots/cashier.jpg) |
 
-Only `UrbanBoutiqueWeb` is deployable to the cloud — the WPF apps are Windows-only desktop clients.
+## Features
 
----
+- **Storefront**: product list, search, category filter, product page, customer sign up / sign in
+- **Admin**: add products and variants (size, color), categories, staff users, sales reports, low stock warning (< 5)
+- **Cashier**: search products, cart, checkout
+- **Safe checkout**: the sale runs in a database transaction with `SELECT ... FOR UPDATE` row locks, so two cashiers can't sell the last item twice
+- **Passwords** are hashed with PBKDF2 (100 000 iterations, random salt)
+- **Roles**: Admin and Sales Staff, checked on the server (`SessionAuth` filter)
+- Log file for logins, stock changes and rollbacks
+- **71 xUnit tests** (EF Core InMemory database)
+- Docker + Railway deploy config
 
-## Running the assessment build
+## Tech
 
-### Prerequisites
+C#, .NET 10, ASP.NET Core Web API, Entity Framework Core, PostgreSQL (Npgsql), WPF, HTML / CSS / JavaScript, xUnit, Docker
 
-| Requirement | Version | Notes |
-|---|---|---|
-| .NET SDK | **10.0** | `dotnet --version` must print `10.x` |
-| PostgreSQL | 14 or later | Listening on `localhost:5432` (default) |
-| Visual Studio 2022/2024 | *(optional)* | If the assessor prefers IDE over CLI |
+## Project structure
 
-### Step 1 — Create the database
-Using **pgAdmin** or `psql`, run:
-```sql
-CREATE DATABASE urban_boutique;
-```
-Tables are created automatically on first launch — no manual SQL required. (The script `UrbanBoutiqueAdmin/db_setup.sql` is provided as reference only.)
-
-### Step 2 — Match the connection string
-The default credentials in every module are `postgres / 1`. If your local Postgres uses a different password, update **one** of:
-
-| Module | File |
+| Folder | What it is |
 |---|---|
-| Admin WPF | `UrbanBoutiqueAdmin/App.config` → `connectionString` |
-| Cashier WPF | `UrbanBoutiqueCashier/App.config` → `connectionString` |
-| Web | `UrbanBoutiqueWeb/appsettings.json` → `ConnectionStrings:DefaultConnection` |
+| `UrbanBoutiqueWeb/` | Main app: REST API (controllers) + web pages in `wwwroot/` |
+| `UrbanBoutiqueAdmin/` | Admin desktop app (WPF): inventory, staff, reports |
+| `UrbanBoutiqueCashier/` | Cashier desktop app (WPF) |
+| `BoutiqueUrbanPOS/` | Small landing page about the project |
+| `UrbanBoutique.Tests/` | Unit and integration tests |
+| `docs/` | Pseudo code, test plan, screenshots |
 
-Alternatively, set `URBAN_BOUTIQUE_DB` (WPF) or `DATABASE_URL` (web) in the environment.
+## How to run (local)
 
-### Step 3 — Launch each module
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and PostgreSQL 14+.
 
-#### Admin Desktop (the main submission)
+1. Create the database:
+   ```sql
+   CREATE DATABASE urban_boutique;
+   ```
+   Tables and demo data are created on the first run.
+
+2. Set your Postgres password. The default connection string uses `postgres / 1`. Change it in `UrbanBoutiqueWeb/appsettings.json` (web) and `App.config` (desktop apps), or set the `DATABASE_URL` / `URBAN_BOUTIQUE_DB` environment variable.
+
+3. Run the web app:
+   ```bash
+   dotnet run --project UrbanBoutiqueWeb
+   ```
+   Open http://localhost:5005. Admin login: `admin` / `admin123` (only for local demo, change it with `ADMIN_PASSWORD`).
+
+4. Desktop apps (Windows only):
+   ```bash
+   dotnet run --project UrbanBoutiqueAdmin
+   dotnet run --project UrbanBoutiqueCashier
+   ```
+
+Or open `UrbanBoutique.sln` in Visual Studio.
+
+## Run tests
+
 ```bash
-cd UrbanBoutiqueAdmin
-dotnet run
-```
-Login: `admin` / `admin123` (seeded on first run).
-
-#### Cashier Desktop
-```bash
-cd UrbanBoutiqueCashier
-dotnet run
+dotnet test
 ```
 
-#### Web app (optional bonus)
-```bash
-cd UrbanBoutiqueWeb
-dotnet run
-```
-Opens on a port shown in the terminal (e.g. `http://localhost:5050`).
-
-#### Visual Studio alternative
-Open each `.csproj` or create a solution (`dotnet sln add */*.csproj`) and press **F5**.
-
-### Step 4 — Run the unit test suite
-```bash
-dotnet test UrbanBoutique.Tests/UrbanBoutique.Tests.csproj
-```
-Expected: **71 passed, 0 failed** in ~1 second.
-
-### Logs
-Every login, stock change, and rollback is recorded to
-`%LOCALAPPDATA%\UrbanBoutique\logs\urban-boutique-YYYY-MM-DD.log` — useful for debugging a black-box run.
+Manual test cases are in [docs/TestPlan.md](docs/TestPlan.md).
 
 ---
 
@@ -159,6 +150,6 @@ For local development you can still use `ConnectionStrings:DefaultConnection` in
 
 ---
 
-## License & credits
+## Author
 
-Author: Ochilov Ilyosjon.
+Ochilov Ilyosjon, [github.com/ochiloff-ai](https://github.com/ochiloff-ai)
