@@ -13,7 +13,7 @@ I first built it as my university project (Application Development module, 2025/
 - **Storefront**: product list, search, category filter, product page, customer sign up / sign in
 - **Admin**: add products and variants (size, color), categories, staff users, sales reports, low stock warning (< 5)
 - **Cashier**: search products, cart, checkout
-- **Safe checkout**: the sale runs in a database transaction with `SELECT ... FOR UPDATE` row locks, so two cashiers can't sell the last item twice
+- **Safe checkout**: the sale runs in one database transaction (all or nothing). The desktop cashier also locks stock rows with `SELECT ... FOR UPDATE`, so two cashiers can't sell the last item twice
 - **Passwords** are hashed with PBKDF2 (100 000 iterations, random salt)
 - **Roles**: Admin and Sales Staff, checked on the server (`SessionAuth` filter)
 - Log file for logins, stock changes and rollbacks
@@ -132,7 +132,7 @@ For local development you can still use `ConnectionStrings:DefaultConnection` in
 - API endpoints use session cookies (`HttpOnly`, `SameSite=Lax`, `Secure` in production).
 - Admin endpoints are gated by a `SessionAuth(Role="Admin")` filter — client-side role checks are only for UX.
 - The storefront's `/api/cashier/products` endpoint is intentionally public (catalog browsing).
-- Checkout runs in a database transaction with row-level `FOR UPDATE` locks to prevent overselling.
+- Checkout runs in a database transaction. The desktop cashier also uses row-level `FOR UPDATE` locks to prevent overselling (the web checkout does not lock rows yet).
 
 ---
 
@@ -149,6 +149,12 @@ For local development you can still use `ConnectionStrings:DefaultConnection` in
 | `/healthz` | Health check (returns `{"status":"ok"}`) |
 
 ---
+
+## Next ideas
+
+- Lock stock rows in the web checkout too (now only the desktop cashier does it)
+- Product photos
+- Sales report export to CSV
 
 ## Author
 
