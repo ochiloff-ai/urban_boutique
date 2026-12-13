@@ -20,8 +20,8 @@ namespace UrbanBoutiqueWeb.Controllers
             _context = context;
         }
 
-        public class LoginRequest { public string Username { get; set; } public string Password { get; set; } }
-        public class RegisterRequest { public string Username { get; set; } public string Password { get; set; } }
+        public class LoginRequest { public string Username { get; set; } = ""; public string Password { get; set; } = ""; }
+        public class RegisterRequest { public string Username { get; set; } = ""; public string Password { get; set; } = ""; }
 
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequest req)

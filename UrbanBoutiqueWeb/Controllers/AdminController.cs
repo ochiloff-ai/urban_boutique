@@ -33,8 +33,8 @@ namespace UrbanBoutiqueWeb.Controllers
         }
 
         public class ProductRequest {
-            public string Name { get; set; } public decimal Price { get; set; } public string Category { get; set; }
-            public string Size { get; set; } public string Color { get; set; } public int StockQuantity { get; set; }
+            public string Name { get; set; } = ""; public decimal Price { get; set; } public string Category { get; set; } = "";
+            public string Size { get; set; } = ""; public string Color { get; set; } = ""; public int StockQuantity { get; set; }
         }
 
         [HttpPost("products")]
@@ -59,7 +59,7 @@ namespace UrbanBoutiqueWeb.Controllers
             return Ok(cats);
         }
 
-        public class CategoryRequest { public string Name { get; set; } }
+        public class CategoryRequest { public string Name { get; set; } = ""; }
 
         [HttpPost("categories")]
         public async Task<IActionResult> AddCategory([FromBody] CategoryRequest req)
@@ -81,7 +81,7 @@ namespace UrbanBoutiqueWeb.Controllers
             return Ok(users);
         }
 
-        public class UserRequest { public string Username { get; set; } public string Password { get; set; } public string Role { get; set; } }
+        public class UserRequest { public string Username { get; set; } = ""; public string Password { get; set; } = ""; public string Role { get; set; } = ""; }
 
         [HttpPost("users")]
         public async Task<IActionResult> AddUser([FromBody] UserRequest req)
