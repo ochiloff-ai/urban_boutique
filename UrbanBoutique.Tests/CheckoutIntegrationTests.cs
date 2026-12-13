@@ -1,4 +1,4 @@
-// Author: Ochilov Ilyosjon (ID: B2300540)
+// Author: Ochilov Ilyosjon
 // End-to-end tests for the Cashier checkout flow using EF Core's in-memory provider.
 // These validate Algorithm 2 from PseudoCode.md: stock is deducted atomically,
 // Sale + SaleItem rows are persisted, and invalid carts are rejected.

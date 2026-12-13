@@ -161,4 +161,4 @@ For local development you can still use `ConnectionStrings:DefaultConnection` in
 
 ## License & credits
 
-Author: Ochilov Ilyosjon (B2300540).
+Author: Ochilov Ilyosjon.

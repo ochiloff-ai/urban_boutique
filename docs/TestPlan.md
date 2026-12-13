@@ -1,5 +1,5 @@
 # Black-Box Testing Plan
-**Author:** Ochilov Ilyosjon (ID: B2300540)
+**Author:** Ochilov Ilyosjon
 **Project:** Urban Style POS System
 
 This document outlines the black-box testing plan for the Urban Style POS System. Every requirement in the Program Specification is exercised by at least one test. The plan has three sections:

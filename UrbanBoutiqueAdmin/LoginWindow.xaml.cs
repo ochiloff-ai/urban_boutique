@@ -1,4 +1,4 @@
-// Author: Ochilov Ilyosjon (ID: B2300540)
+// Author: Ochilov Ilyosjon
 // Project: Urban Boutique POS System - Login Module
 //
 // ==============================================================================

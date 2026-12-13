@@ -1,4 +1,4 @@
-// Author: Ochilov Ilyosjon (ID: B2300540)
+// Author: Ochilov Ilyosjon
 // Tests for DATABASE_URL parsing and public URL resolution.
 
 using System;

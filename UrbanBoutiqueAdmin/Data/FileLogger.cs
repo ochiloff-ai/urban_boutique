@@ -1,4 +1,4 @@
-// Author: Ochilov Ilyosjon (ID: B2300540)
+// Author: Ochilov Ilyosjon
 // A tiny file-based logger for the WPF applications. Writes to a rolling daily
 // log so that production issues can be diagnosed without a debugger attached.
 

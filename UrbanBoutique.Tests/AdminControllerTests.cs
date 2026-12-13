@@ -1,4 +1,4 @@
-// Author: Ochilov Ilyosjon (ID: B2300540)
+// Author: Ochilov Ilyosjon
 // Tests for the Admin product / category / user endpoints validation.
 
 using System;

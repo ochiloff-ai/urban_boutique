@@ -1,5 +1,5 @@
 # Pseudo Code Documentation
-**Author:** Ochilov Ilyosjon (ID: B2300540)
+**Author:** Ochilov Ilyosjon
 **Project:** Urban Style POS System
 
 ---

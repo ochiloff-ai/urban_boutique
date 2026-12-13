@@ -1,4 +1,4 @@
-// Author: Ochilov Ilyosjon (ID: B2300540)
+// Author: Ochilov Ilyosjon
 // File logger for the Cashier terminal — mirrors the Admin version so both
 // apps emit diagnostics in a consistent format to the same folder.
 

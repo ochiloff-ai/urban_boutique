@@ -1,4 +1,4 @@
-// Author: Ochilov Ilyosjon (ID: B2300540)
+// Author: Ochilov Ilyosjon
 // Tests for the PBKDF2 password hashing implementation in AuthController.
 
 using UrbanBoutiqueWeb.Controllers;

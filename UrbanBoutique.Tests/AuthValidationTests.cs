@@ -1,4 +1,4 @@
-// Author: Ochilov Ilyosjon (ID: B2300540)
+// Author: Ochilov Ilyosjon
 // Tests for registration + login validation paths in AuthController,
 // using EF Core's in-memory provider and a mock session.
 

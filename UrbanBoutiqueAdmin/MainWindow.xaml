@@ -1,6 +1,5 @@
 <!--
  Name: Ochilov Ilyosjon
- Student ID: B2300540
  Project: Urban Boutique POS System - Admin Panel
 -->
 <Window x:Class="UrbanBoutiqueAdmin.MainWindow"
